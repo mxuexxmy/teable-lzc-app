@@ -1,0 +1,47 @@
+{
+  "name": "teable",
+  "package": "xyz.mxue.teable",
+  "description": "Teable 使用类似于电子表格的简单界面来创建强大的数据库应用程序。与您的团队实时协作，并扩展到数百万行",
+  "homepage": "https://github.com/teableio/teable",
+  "author": "teableio",
+  "app_features": [],
+  "subdomain": "teable",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "teable_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    },
+    "teable-db_42345_5432": {
+      "use": false
+    }
+  },
+  "image_ghcr.io_teableio_teable_latest": {
+    "originalImage": "ghcr.io/teableio/teable:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/teableio/teable:b17e52df1ff727d4",
+    "timestamp": "2025-03-01T17:50:57.960Z"
+  },
+  "teable_volume_teable-data_/app/.assets_action": "emptyDir",
+  "teable_volume_/app/.assets_location": "app_data",
+  "image_postgres_15.4": {
+    "originalImage": "postgres:15.4",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:ba0738bc770ac832",
+    "timestamp": "2025-03-01T17:52:35.357Z"
+  },
+  "teable-db_volume_teable-db_/var/lib/postgresql/data_action": "emptyDir",
+  "teable-db_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_ghcr.io_teableio_teable-db-migrate_latest": {
+    "originalImage": "ghcr.io/teableio/teable-db-migrate:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/teableio/teable-db-migrate:79065b4c498aca1a",
+    "timestamp": "2025-03-01T17:53:19.117Z"
+  }
+}

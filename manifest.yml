@@ -1,0 +1,53 @@
+lzc-sdk-version: "0.1"
+name: teable
+package: xyz.mxue.teable
+version: 0.0.1
+description: Teable 使用类似于电子表格的简单界面来创建强大的数据库应用程序。与您的团队实时协作，并扩展到数百万行
+homepage: https://github.com/teableio/teable
+author: teableio
+application:
+  subdomain: teable
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://teable.xyz.mxue.teable.lzcapp:3000/
+services:
+  teable:
+    image: registry.lazycat.cloud/mxuexxmy/teableio/teable:b17e52df1ff727d4
+    environment:
+      - TIMEZONE=UTC
+      - POSTGRES_HOST=teable-db
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=example
+      - POSTGRES_USER=example
+      - POSTGRES_PASSWORD=example2password
+      - PUBLIC_ORIGIN=http://127.0.0.1:3000
+      - PRISMA_DATABASE_URL=postgresql://example:example2password@teable-db:5432/example
+      - PUBLIC_DATABASE_PROXY=127.0.0.1:42345
+    depends_on:
+      - teable-db-migrate
+    binds:
+      - /lzcapp/var/.assets:/app/.assets
+  teable-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:ba0738bc770ac832
+    environment:
+      - TZ=UTC
+      - POSTGRES_DB=example
+      - POSTGRES_USER=example
+      - POSTGRES_PASSWORD=example2password
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+    health_check:
+      test:
+        - CMD-SHELL
+        - sh -c 'pg_isready -U example -d example'
+  teable-db-migrate:
+    image: registry.lazycat.cloud/mxuexxmy/teableio/teable-db-migrate:79065b4c498aca1a
+    environment:
+      - TZ=UTC
+      - PRISMA_DATABASE_URL=postgresql://example:example2password@teable-db:5432/example
+    depends_on:
+      - teable-db
